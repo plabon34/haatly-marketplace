@@ -63,3 +63,11 @@ html[data-theme="dark"] .subcategory-links a{background:#1b262c;color:#e8eef1;bo
 .hero-arrow:hover{background:#ffffff20;box-shadow:none;transform:translateY(-50%) scale(1.08)}
 .hero-arrow:focus-visible{outline:3px solid #e5c36d;outline-offset:3px}
 @media(max-width:560px){.hero-arrow{width:34px;height:34px;font-size:23px}.hero-arrow-prev{left:5px;width:24px;height:30px}.hero-arrow-next{right:8px}}
+
+.add-confirm{animation:add-confirm .48s ease}
+#cartnav.bag-bump{animation:bag-bump .55s ease}
+#cartcount.count-pop{animation:count-pop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes add-confirm{0%,100%{transform:scale(1)}35%{transform:scale(.88)}70%{transform:scale(1.08)}}
+@keyframes bag-bump{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-4px) scale(1.12)}70%{transform:translateY(1px) scale(.96)}}
+@keyframes count-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.add-confirm,#cartnav.bag-bump,#cartcount.count-pop{animation:none}}
