@@ -162,3 +162,9 @@ html[data-theme="dark"] .google-mark{background:#fff;color:#4285f4;border-color:
 html[data-theme="dark"] .modal #auth-error:not(:empty){background:#43252d;color:#ffadb7}
 @media(max-width:560px){.modal{padding:31px 21px 23px;border-radius:17px}.modal:before{left:21px;right:21px}.modal>.close{top:13px;right:13px;width:33px;height:33px}.modal h2{font-size:25px}.modal #modalbody>p{font-size:12px}.social-auth{min-height:46px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.modal,.social-auth,.modal>.close{animation:none;transition:none}}
+
+.social-logo{display:block;flex:0 0 24px;width:24px;height:24px;object-fit:contain}
+.google-mark{border:0;border-radius:50%;background:#fff;padding:1px;color:inherit;font:inherit;text-shadow:none}
+.facebook-mark{border-radius:0;background:transparent;padding:0;color:inherit;font:inherit}
+html[data-theme="dark"] .google-mark{border:0;background:#fff}
+html[data-theme="dark"] .facebook-mark{background:transparent}
