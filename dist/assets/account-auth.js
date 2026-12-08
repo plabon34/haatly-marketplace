@@ -15,7 +15,7 @@
     return encode(new Uint8Array(bits));
   }
 
-  async function getGoogleUser() {
+  async function getOAuthUser() {
     const client = window.haatlySupabase;
     if (!client) return null;
     const { data } = await client.auth.getSession();
@@ -23,16 +23,16 @@
     if (!user) return null;
     return {
       id: user.id,
-      name: user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Google user',
-      contact: user.email || 'Google account',
+      name: user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Haatly shopper',
+      contact: user.email || 'Social account',
       district: user.user_metadata?.district || '',
-      provider: 'Google'
+      provider: user.app_metadata?.provider === 'facebook' ? 'Facebook' : 'Google'
     };
   }
 
   async function refreshAccountButtons() {
     let user = currentUser();
-    try { user ||= await getGoogleUser(); } catch (error) { console.warn('Could not restore Google session.', error); }
+    try { user ||= await getOAuthUser(); } catch (error) { console.warn('Could not restore social sign-in session.', error); }
     document.querySelectorAll('[data-modal="login"]').forEach(button => {
       if (button.classList.contains('account')) button.innerHTML = '◉ <small>' + (user ? user.name.split(' ')[0] : 'My account') + '</small>';
       else if (user) button.textContent = 'My account';
@@ -59,28 +59,30 @@
   }
 
   window.authForm = async mode => {
-    const user = currentUser() || await getGoogleUser();
+    const user = currentUser() || await getOAuthUser();
     if (user && mode === 'login') return showProfile(user);
     const signup = mode === 'register';
     const district = '<label>Delivery district<select name="district"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Rajshahi</option><option>Other</option></select></label>';
-    document.querySelector('#modalbody').innerHTML = '<label class="eyebrow">' + (signup ? 'JOIN HAATLY' : 'WELCOME BACK') + '</label><h2>' + (signup ? 'Create your account' : 'Sign in') + '</h2><p>' + (signup ? 'Save your picks and check out faster.' : 'Sign in to continue shopping.') + '</p><form id="account-form">' + (signup ? '<label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>' : '') + '<label>Email or mobile number<input name="contact" required autocomplete="username" placeholder="name@email.com or 01XXXXXXXXX"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="' + (signup ? 'new-password' : 'current-password') + '" placeholder="At least 8 characters"></label>' + (signup ? district : '') + '<button class="btn orange">' + (signup ? 'Create account' : 'Sign in') + '</button><p id="auth-error" role="status"></p></form><div class="auth-divider"><span>OR CONTINUE WITH</span></div><button class="google-auth" id="google-auth" type="button"><span class="google-mark" aria-hidden="true">G</span>Continue with Google</button><div class="switch">' + (signup ? 'Already registered?' : 'New to Haatly?') + ' <button id="auth-switch">' + (signup ? 'Sign in' : 'Create account') + '</button></div>';
+    document.querySelector('#modalbody').innerHTML = '<label class="eyebrow">' + (signup ? 'JOIN HAATLY' : 'WELCOME BACK') + '</label><h2>' + (signup ? 'Create your account' : 'Sign in') + '</h2><p>' + (signup ? 'Save your picks and check out faster.' : 'Sign in to continue shopping.') + '</p><form id="account-form">' + (signup ? '<label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>' : '') + '<label>Email or mobile number<input name="contact" required autocomplete="username" placeholder="name@email.com or 01XXXXXXXXX"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="' + (signup ? 'new-password' : 'current-password') + '" placeholder="At least 8 characters"></label>' + (signup ? district : '') + '<button class="btn orange">' + (signup ? 'Create account' : 'Sign in') + '</button><p id="auth-error" role="status"></p></form><div class="auth-divider"><span>OR CONTINUE WITH</span></div><div class="social-auth-row"><button class="social-auth google-auth" data-provider="google" type="button"><span class="google-mark" aria-hidden="true">G</span>Google</button><button class="social-auth facebook-auth" data-provider="facebook" type="button"><span class="facebook-mark" aria-hidden="true">f</span>Facebook</button></div><div class="switch">' + (signup ? 'Already registered?' : 'New to Haatly?') + ' <button id="auth-switch">' + (signup ? 'Sign in' : 'Create account') + '</button></div>';
     document.querySelector('#overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     document.querySelector('#auth-switch').onclick = () => window.authForm(signup ? 'login' : 'register');
-    document.querySelector('#google-auth').onclick = async () => {
+    document.querySelectorAll('.social-auth').forEach(button => button.onclick = async () => {
       const error = document.querySelector('#auth-error');
       const client = window.haatlySupabase;
-      if (!client) { error.textContent = 'Google sign-in is unavailable right now. Please try again shortly.'; return; }
+      const provider = button.dataset.provider;
+      const providerName = provider === 'facebook' ? 'Facebook' : 'Google';
+      if (!client) { error.textContent = providerName + ' sign-in is unavailable right now. Please try again shortly.'; return; }
       try {
         const { error: authError } = await client.auth.signInWithOAuth({
-          provider: 'google',
+          provider,
           options: { redirectTo: new URL('index.html', window.location.href).href }
         });
         if (authError) error.textContent = authError.message;
       } catch (authError) {
-        error.textContent = authError.message || 'Google sign-in could not start. Please try again.';
+        error.textContent = authError.message || providerName + ' sign-in could not start. Please try again.';
       }
-    };
+    });
     document.querySelector('#account-form').onsubmit = async event => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
@@ -114,7 +116,7 @@
       setTimeout(refreshAccountButtons, 0);
       if (event === 'SIGNED_IN' && session?.user) {
         const toast = document.querySelector('#toast');
-        if (toast) { toast.textContent = 'You are signed in with Google'; toast.classList.add('show'); }
+        if (toast) { toast.textContent = 'You are signed in with ' + (session.user.app_metadata?.provider === 'facebook' ? 'Facebook' : 'Google'); toast.classList.add('show'); }
       }
     });
   }
