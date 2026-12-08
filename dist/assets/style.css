@@ -94,9 +94,21 @@ html[data-theme="dark"] .subcategory-links a{background:#1b262c;color:#e8eef1;bo
 .sticky-header{position:sticky;top:0;z-index:90;isolation:isolate;background:#fff;box-shadow:0 6px 18px #30184017}
 .sticky-header .nav{position:relative;top:auto;z-index:auto;box-shadow:none}
 
-.sticky-header.compact .header { min-height: 66px; }
-.sticky-header.compact .navin { height: 40px; }
+.sticky-header.compact .header { min-height: 58px; }
+.sticky-header.compact .navin { height: 36px; }
+
 @media (max-width: 820px) {
-  .sticky-header.compact .header { min-height: auto; padding-block: 6px; row-gap: 6px; }
-  .sticky-header.compact .navin { height: 36px; }
+  .sticky-header.compact .header {
+    min-height: auto;
+    padding-block: 4px;
+    row-gap: 4px;
+  }
+  .sticky-header.compact .navin { height: 34px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticky-header .header {
+    transition: min-height 220ms ease-in-out, padding-block 220ms ease-in-out, row-gap 220ms ease-in-out;
+  }
+  .sticky-header .navin { transition: height 220ms ease-in-out; }
 }
