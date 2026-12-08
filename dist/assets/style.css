@@ -56,3 +56,10 @@ html[data-theme="dark"] .overlay{background:#03080bd9}
 @media(max-width:560px){.theme-toggle{min-width:34px;padding-inline:8px}.theme-toggle small{display:none}.headactions{gap:10px}}
 
 html[data-theme="dark"] .subcategory-links a{background:#1b262c;color:#e8eef1;border-color:#34434b}html[data-theme="dark"] .subcategory-links a:hover{background:#25353d;color:#fff}html[data-theme="dark"] .subcategory-links a.active{background:#42225e;color:#fff;border-color:#61407a}html[data-theme="dark"] .theme-toggle{background:#26343b;color:#e8eef1;border-color:#495b63}html[data-theme="dark"] .theme-toggle:hover{background:#33434b}
+
+.hero-arrow{position:absolute;z-index:5;top:50%;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #ffffffb8;border-radius:50%;background:#ffffffdf;color:#3c2051;box-shadow:0 5px 18px #180d2933;font-size:27px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transform:translateY(-50%);transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+.hero-arrow-prev{left:calc(49% + 8px)}
+.hero-arrow-next{right:14px}
+.hero-arrow:hover{background:#fff;box-shadow:0 7px 22px #180d2940;transform:translateY(-50%) scale(1.08)}
+.hero-arrow:focus-visible{outline:3px solid #e5c36d;outline-offset:3px}
+@media(max-width:560px){.hero-arrow{width:34px;height:34px;font-size:23px}.hero-arrow-prev{left:calc(49% + 4px)}.hero-arrow-next{right:8px}}
