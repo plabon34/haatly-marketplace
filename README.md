@@ -20,4 +20,4 @@ Each of the six product categories contains 50 generated sample listings. Produc
 
 The workflow in `.github/workflows/pages.yml` publishes the contents of `dist/` to GitHub Pages whenever a commit is pushed to `main`. To enable it, create a GitHub repository, push this project to its `main` branch, then choose **Settings → Pages → Build and deployment → GitHub Actions**. The first workflow run deploys the site. The workflow needs the repository's default `GITHUB_TOKEN` permissions for Pages deployments.
 
-This is a front-end prototype. Customer accounts, seller verification, payments, order fulfillment, refunds, and admin data need production services before launch.
+Google sign-in uses Supabase Auth. The project URL and publishable key are used in the browser; the Google client secret is stored in Supabase and is not part of this repository. Email/mobile demo sign-in still stores accounts in the browser, so it is not a production account system. Seller verification, payments, order fulfillment, refunds, and admin data also need production services before launch.
