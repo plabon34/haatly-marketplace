@@ -89,3 +89,7 @@ html[data-theme="dark"] .subcategory-links a{background:#1b262c;color:#e8eef1;bo
 
 /* Keep the category navigation available while browsing */
 .nav{position:sticky;top:0;z-index:80;isolation:isolate}
+
+/* Keep the complete shop header in one fixed stack */
+.sticky-header{position:sticky;top:0;z-index:90;isolation:isolate;background:#fff;box-shadow:0 6px 18px #30184017}
+.sticky-header .nav{position:relative;top:auto;z-index:auto;box-shadow:none}
