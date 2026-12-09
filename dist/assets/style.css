@@ -293,3 +293,4 @@ html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .cate
 html[data-theme=dark] .headactions a{color:#d8e2e5}html[data-theme=dark] .headactions a:hover{color:#e5c776}
 
 .headactions .account-icon{width:18px;height:18px;display:block;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 2px}
+@media(max-width:380px){.header{grid-template-columns:24px minmax(0,1fr) auto!important;column-gap:6px!important}.mobilemenu{width:24px;padding:0;font-size:18px!important}.brand{gap:5px!important;font-size:15px!important;letter-spacing:-1px}.brand-mark{width:26px!important;height:26px!important;flex:0 0 26px}.brand small{display:none}.headactions{gap:7px!important}.headactions small{font-size:6px!important}.headactions .theme-toggle{width:30px;min-width:30px;padding:3px}.headactions .theme-toggle>span{font-size:14px}.headactions .account-icon{width:16px;height:16px}}
