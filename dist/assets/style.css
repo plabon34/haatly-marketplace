@@ -168,3 +168,18 @@ html[data-theme="dark"] .modal #auth-error:not(:empty){background:#43252d;color:
 .facebook-mark{border-radius:0;background:transparent;padding:0;color:inherit;font:inherit}
 html[data-theme="dark"] .google-mark{border:0;background:#fff}
 html[data-theme="dark"] .facebook-mark{background:transparent}
+
+/* Keep the entire shop header cohesive in dark mode */
+html[data-theme="dark"] .sticky-header{background:#172329;box-shadow:0 6px 18px #0005;transition:background-color .2s ease,box-shadow .2s ease}
+html[data-theme="dark"] .topline{background:#111a20;color:#c4d0d5;transition:background-color .2s ease,color .2s ease}
+html[data-theme="dark"] .header .brand{color:#eef3f6}
+html[data-theme="dark"] .header .brand small{color:#9eabb1}
+html[data-theme="dark"] .search{background:#10191e;border-color:#3a4a53;box-shadow:0 2px 12px #0002;transition:background-color .2s ease,border-color .18s,box-shadow .18s}
+html[data-theme="dark"] .search:focus-within{border-color:#9c76b1;box-shadow:0 0 0 3px #9c76b126}
+html[data-theme="dark"] .search>span{color:#9baab0}
+html[data-theme="dark"] .search input{background:transparent;color:#eef3f5}
+html[data-theme="dark"] .search input::placeholder{color:#93a1a7}
+html[data-theme="dark"] .headactions button{color:#d8e2e5}
+html[data-theme="dark"] .headactions button:hover{color:#e5c776}
+html[data-theme="dark"] .headactions small{color:#a8b6bb}
+html[data-theme="dark"] .theme-toggle{color:#dce5e7}
