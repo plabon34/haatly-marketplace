@@ -34,7 +34,7 @@
     let user = currentUser();
     try { user ||= await getOAuthUser(); } catch (error) { console.warn('Could not restore social sign-in session.', error); }
     document.querySelectorAll('[data-modal="login"]').forEach(button => {
-      if (button.classList.contains('account')) button.innerHTML = '◉ <small>' + (user ? user.name.split(' ')[0] : 'My account') + '</small>';
+      if (button.classList.contains('account')) button.innerHTML = '<svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg><small>' + (user ? user.name.split(' ')[0] : 'My account') + '</small>';
       else if (user) button.textContent = 'My account';
     });
     document.querySelectorAll('[data-modal="register"]').forEach(button => {
