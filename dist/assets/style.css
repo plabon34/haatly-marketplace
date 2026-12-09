@@ -200,3 +200,9 @@ html[data-theme="dark"] .stockbar{background:#3a4950}
 /* Blend product photos into their card surface in dark mode */
 html[data-theme="dark"] .dealcard .deal-product-link{display:block;overflow:hidden;border-radius:4px;background:#dce3e5}
 html[data-theme="dark"] .dealcard .deal-product-link img{display:block;background:#dce3e5;mix-blend-mode:multiply}
+
+/* Keep the full category sidebar dark, including its title and padding strips */
+html[data-theme="dark"] .hero-grid > .categories{background:#1b262c!important;border-color:#34434b}
+html[data-theme="dark"] .hero-grid > .categories h3{background:transparent;color:#b7c2c6}
+html[data-theme="dark"] .hero-grid > .categories button{background:#1b262c;color:#d4dfe2}
+html[data-theme="dark"] .hero-grid > .categories button:hover,html[data-theme="dark"] .hero-grid > .categories button.active{background:#30233a;color:#fb7081}
