@@ -258,3 +258,32 @@ html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .cate
 .footer-utility .topright{margin-left:auto;display:flex;align-items:center;gap:16px}
 .footer-utility .topright button{padding:0;border:0;background:none;color:inherit;font:inherit}
 @media(max-width:560px){.footer-utility>.wrap{min-height:0;flex-wrap:wrap;gap:10px 16px;padding:13px 0}.footer-utility .topright{margin-left:0;flex-basis:100%;flex-wrap:wrap;gap:12px}}
+
+/* Reflow the hero and its companion cards for narrow screens */
+@media(max-width:560px){
+.hero{padding-top:14px}
+.hero-grid{gap:10px}
+.hero-banner{height:310px;min-height:310px;max-height:310px;padding:22px 0 18px 18px;grid-template-columns:60% 40%}
+.hero-text{min-width:0;padding-right:2px}
+.hero-text label{font-size:8px;letter-spacing:.9px}
+.hero-text h1{font-size:28px;line-height:1.02;letter-spacing:-1.2px;margin:16px 0 9px}
+.hero-text p{max-width:165px;font-size:10px;line-height:1.45;margin-bottom:12px}
+.hero-text .btn{min-height:34px;padding:0 12px;font-size:9px}
+.hero-photo{margin:-22px 0 -18px -7px}
+.hero-photo:before{width:175px;height:175px;right:-24px;top:calc(50% - 87px)}
+.hero-photo img{object-position:center 32%}
+.sale{left:59%;top:10px;width:46px;height:46px;font-size:6px}
+.sale b{font-size:14px}
+.photo-caption{right:8px;bottom:10px}
+.hero-arrow-prev{left:58%;width:24px;height:30px}
+.hero-arrow-next{right:7px;width:30px;height:30px}
+.dots{bottom:0}
+.side{grid-template-columns:1fr;grid-template-rows:auto auto;gap:9px}
+.welcome{padding:15px 16px}
+.welcome h2{font-size:18px;margin:9px 0 5px}
+.welcome p{font-size:10px;margin-bottom:9px}
+.welcome .btn{min-height:34px}
+.voucher{height:auto;min-height:58px;flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+.voucher i{width:34px;height:34px;flex:0 0 34px}
+.voucher>span:last-child{position:static;inset:auto;flex:1;margin:0}
+}
