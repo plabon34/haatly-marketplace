@@ -206,3 +206,20 @@ html[data-theme="dark"] .hero-grid > .categories{background:#1b262c!important;bo
 html[data-theme="dark"] .hero-grid > .categories h3{background:transparent;color:#b7c2c6}
 html[data-theme="dark"] .hero-grid > .categories button{background:#1b262c;color:#d4dfe2}
 html[data-theme="dark"] .hero-grid > .categories button:hover,html[data-theme="dark"] .hero-grid > .categories button.active{background:#30233a;color:#fb7081}
+
+/* Give sections comfortable side gutters and strengthen small storefront text */
+@media(min-width:821px){.wrap{width:min(1240px,calc(100% - 80px))}}
+@media(max-width:820px){.wrap{width:calc(100% - 32px)}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}}
+.section-head label,.deals-copy label,.seller-callout label,.newsletter label{font-size:10px;letter-spacing:1.3px}
+.section-head>a{font-size:12px}
+.deals-copy p{font-size:12px;line-height:1.5}
+.deals-copy>small{font-size:9px}
+.pinfo h3{height:auto;min-height:36px;font-size:12px;line-height:1.4}
+.sellername{font-size:9px}
+.rating small{font-size:9px}
+.pfoot{font-size:9px}
+.price del,.dealprice del{font-size:9px}
+.dealcard small{font-size:9px}
+html[data-theme="dark"] .sellername,html[data-theme="dark"] .rating small,html[data-theme="dark"] .pfoot,html[data-theme="dark"] .price del,html[data-theme="dark"] .dealprice del,html[data-theme="dark"] .dealcard small{color:#b8c5ca}
+@media(max-width:560px){.section-head label,.deals-copy label,.seller-callout label,.newsletter label{font-size:9px}.deals-copy p{font-size:10px}.deals-copy>small{font-size:8px}.pinfo h3{min-height:34px;font-size:10px}.sellername{font-size:8px}.rating small,.pfoot,.price del,.dealprice del,.dealcard small{font-size:8px}}
