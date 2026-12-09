@@ -287,3 +287,4 @@ html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .cate
 .voucher i{width:34px;height:34px;flex:0 0 34px}
 .voucher>span:last-child{position:static;inset:auto;flex:1;margin:0}
 }
+@media (min-width:821px){.hero-grid>.side>.voucher{height:100%;min-height:90px;box-sizing:border-box;padding:10px;gap:8px}.hero-grid>.side>.voucher>i{flex:0 0 38px}.hero-grid>.side>.voucher>span{min-width:0}.hero-grid>.side>.voucher>span b{white-space:nowrap}}
