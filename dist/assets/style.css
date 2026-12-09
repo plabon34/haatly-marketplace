@@ -183,3 +183,16 @@ html[data-theme="dark"] .headactions button{color:#d8e2e5}
 html[data-theme="dark"] .headactions button:hover{color:#e5c776}
 html[data-theme="dark"] .headactions small{color:#a8b6bb}
 html[data-theme="dark"] .theme-toggle{color:#dce5e7}
+
+/* Replace the light flash-deals band with dark-mode surfaces */
+html[data-theme="dark"] .deals{background:#162128;border-block:1px solid #26363e}
+html[data-theme="dark"] .deals-copy label{color:#d8bc76}
+html[data-theme="dark"] .deals-copy h2{color:#edf3f5}
+html[data-theme="dark"] .deals-copy h2 em{color:#f18c68}
+html[data-theme="dark"] .deals-copy p{color:#afbdc2}
+html[data-theme="dark"] .deals-copy>small{color:#9eabb1}
+html[data-theme="dark"] .deals-copy .timer{color:#e6c776}
+html[data-theme="dark"] .dealcard{background:#1b262c;border:1px solid #34434b}
+html[data-theme="dark"] .dealcard h3{color:#e8eef1}
+html[data-theme="dark"] .dealcard small{color:#a6b4b9}
+html[data-theme="dark"] .stockbar{background:#3a4950}
