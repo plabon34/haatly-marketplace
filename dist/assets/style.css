@@ -241,3 +241,12 @@ html[data-theme="dark"] .category-dropdown{background:#1b262c;border-color:#3443
 html[data-theme="dark"] .category-dropdown a{color:#d4dfe2}
 html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .category-dropdown a:focus-visible{background:#30233a;color:#fb7081}
 @media(max-width:560px){.category-dropdown{width:min(240px,calc(100vw - 48px))}}
+
+/* Place the mobile navigation trigger at the leading edge of the header */
+@media(max-width:820px){
+.header{grid-template-columns:32px minmax(0,1fr) auto;column-gap:10px}
+.header>.mobilemenu{grid-column:1;grid-row:1;justify-self:start;align-self:center;width:28px;margin-left:-3px;padding:0}
+.header>.brand{grid-column:2;grid-row:1;min-width:0}
+.header>.headactions{grid-column:3;grid-row:1;justify-self:end}
+.header>.search{grid-column:1/-1;grid-row:2}
+}
