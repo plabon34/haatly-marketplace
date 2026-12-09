@@ -223,3 +223,7 @@ html[data-theme="dark"] .hero-grid > .categories button:hover,html[data-theme="d
 .dealcard small{font-size:9px}
 html[data-theme="dark"] .sellername,html[data-theme="dark"] .rating small,html[data-theme="dark"] .pfoot,html[data-theme="dark"] .price del,html[data-theme="dark"] .dealprice del,html[data-theme="dark"] .dealcard small{color:#b8c5ca}
 @media(max-width:560px){.section-head label,.deals-copy label,.seller-callout label,.newsletter label{font-size:9px}.deals-copy p{font-size:10px}.deals-copy>small{font-size:8px}.pinfo h3{min-height:34px;font-size:10px}.sellername{font-size:8px}.rating small,.pfoot,.price del,.dealprice del,.dealcard small{font-size:8px}}
+
+/* Align section headings and their content to a shared inset */
+.section{padding-inline:clamp(12px,1.5vw,20px)}
+.deals-grid{padding-inline:clamp(12px,1.5vw,20px)}
