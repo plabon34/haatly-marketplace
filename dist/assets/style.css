@@ -227,3 +227,6 @@ html[data-theme="dark"] .sellername,html[data-theme="dark"] .rating small,html[d
 /* Align section headings and their content to a shared inset */
 .section{padding-inline:clamp(12px,1.5vw,20px)}
 .deals-grid{padding-inline:clamp(12px,1.5vw,20px)}
+
+/* Blend the hero gutters into the shared dark page background */
+html[data-theme="dark"] .hero{background:#11191d}
