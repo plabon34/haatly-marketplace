@@ -250,3 +250,11 @@ html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .cate
 .header>.headactions{grid-column:3!important;grid-row:1!important;justify-self:end}
 .header>.search{grid-column:1/-1!important;grid-row:2!important}
 }
+
+/* Keep delivery, seller, support, language and account links in the footer */
+.footer-utility{background:transparent;color:#a8b6bb;border-top:1px solid #2c3940;font-size:11px}
+.footer-utility>.wrap{min-height:46px;display:flex;align-items:center;gap:20px}
+.footer-utility a:hover{color:#f18c68}
+.footer-utility .topright{margin-left:auto;display:flex;align-items:center;gap:16px}
+.footer-utility .topright button{padding:0;border:0;background:none;color:inherit;font:inherit}
+@media(max-width:560px){.footer-utility>.wrap{min-height:0;flex-wrap:wrap;gap:10px 16px;padding:13px 0}.footer-utility .topright{margin-left:0;flex-basis:100%;flex-wrap:wrap;gap:12px}}
