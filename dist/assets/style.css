@@ -230,3 +230,14 @@ html[data-theme="dark"] .sellername,html[data-theme="dark"] .rating small,html[d
 
 /* Blend the hero gutters into the shared dark page background */
 html[data-theme="dark"] .hero{background:#11191d}
+
+/* Functional category dropdown under the main navigation */
+.nav-categories{position:relative;z-index:35}
+.category-dropdown{position:absolute;top:calc(100% + 9px);left:0;width:240px;padding:7px;background:#fff;border:1px solid #e4e8e5;border-radius:9px;box-shadow:0 14px 36px #142e3230}
+.category-dropdown[hidden]{display:none!important}
+.category-dropdown a{display:block;padding:10px 12px;border-radius:6px;color:#47565c;font-size:12px;line-height:1.3}
+.category-dropdown a:hover,.category-dropdown a:focus-visible{background:#fff0ee;color:#bd3e57;outline:none}
+html[data-theme="dark"] .category-dropdown{background:#1b262c;border-color:#34434b}
+html[data-theme="dark"] .category-dropdown a{color:#d4dfe2}
+html[data-theme="dark"] .category-dropdown a:hover,html[data-theme="dark"] .category-dropdown a:focus-visible{background:#30233a;color:#fb7081}
+@media(max-width:560px){.category-dropdown{width:min(240px,calc(100vw - 48px))}}
