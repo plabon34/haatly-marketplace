@@ -196,3 +196,7 @@ html[data-theme="dark"] .dealcard{background:#1b262c;border:1px solid #34434b}
 html[data-theme="dark"] .dealcard h3{color:#e8eef1}
 html[data-theme="dark"] .dealcard small{color:#a6b4b9}
 html[data-theme="dark"] .stockbar{background:#3a4950}
+
+/* Blend product photos into their card surface in dark mode */
+html[data-theme="dark"] .dealcard .deal-product-link{display:block;overflow:hidden;border-radius:4px;background:#dce3e5}
+html[data-theme="dark"] .dealcard .deal-product-link img{display:block;background:#dce3e5;mix-blend-mode:multiply}
