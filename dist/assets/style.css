@@ -185,7 +185,7 @@ html[data-theme="dark"] .headactions small{color:#a8b6bb}
 html[data-theme="dark"] .theme-toggle{color:#dce5e7}
 
 /* Replace the light flash-deals band with dark-mode surfaces */
-html[data-theme="dark"] .deals{background:#162128;border-block:1px solid #26363e}
+html[data-theme="dark"] .deals{background:#11191d;border-block:0}
 html[data-theme="dark"] .deals-copy label{color:#d8bc76}
 html[data-theme="dark"] .deals-copy h2{color:#edf3f5}
 html[data-theme="dark"] .deals-copy h2 em{color:#f18c68}
