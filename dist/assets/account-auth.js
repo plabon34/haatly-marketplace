@@ -121,4 +121,5 @@
     });
   }
   refreshAccountButtons();
+  if (new URLSearchParams(location.search).get('account') === 'login') window.authForm('login');
 })();
