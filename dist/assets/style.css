@@ -311,3 +311,12 @@ html[data-theme="dark"] .category-dropdown .category-all{background:#30233a;colo
 html[data-theme="dark"] .category-dropdown .category-group{border-color:#34434b}
 html[data-theme="dark"] .category-dropdown .category-group-title{color:#f1d98e}
 html[data-theme="dark"] .category-dropdown .category-group-title:hover{background:#30233a;color:#fff}
+.navin .category-dropdown a{color:#47565c}
+.navin .category-dropdown a:hover,.navin .category-dropdown a:focus-visible{color:#bd3e57}
+.navin .category-dropdown .category-group-title{color:#42225e}
+.navin .category-dropdown .category-group-title:hover{background:#f7f1fa;color:#42225e}
+.navin .category-dropdown .category-group-items a:hover{background:#fff0ee;color:#bd3e57}
+html[data-theme="dark"] .navin .category-dropdown a{color:#d4dfe2}
+html[data-theme="dark"] .navin .category-dropdown .category-group-title{color:#f1d98e}
+html[data-theme="dark"] .navin .category-dropdown .category-group-title:hover{background:#30233a;color:#fff}
+html[data-theme="dark"] .navin .category-dropdown .category-group-items a:hover{background:#30233a;color:#fb7081}
