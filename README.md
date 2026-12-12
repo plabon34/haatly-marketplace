@@ -20,4 +20,12 @@ Each of the six product categories contains 50 generated sample listings. Produc
 
 The workflow in `.github/workflows/pages.yml` publishes the contents of `dist/` to GitHub Pages whenever a commit is pushed to `main`. To enable it, create a GitHub repository, push this project to its `main` branch, then choose **Settings → Pages → Build and deployment → GitHub Actions**. The first workflow run deploys the site. The workflow needs the repository's default `GITHUB_TOKEN` permissions for Pages deployments.
 
-Google sign-in uses Supabase Auth. The project URL and publishable key are used in the browser; the Google client secret is stored in Supabase and is not part of this repository. Email/mobile demo sign-in still stores accounts in the browser, so it is not a production account system. Seller verification, payments, order fulfillment, refunds, and admin data also need production services before launch.
+Google and Facebook sign-in use Supabase Auth. The project URL and publishable key are used in the browser; OAuth client secrets stay in Supabase and are not part of this repository. Customer email/mobile demo sign-in still stores accounts in the browser, so it is not a production customer account system.
+
+## Seller Centre setup
+
+`dist/seller.html` provides seller authentication, seller applications, application status, store profiles, and product drafts using Supabase. Before using it, open the project's Supabase Dashboard, go to **SQL Editor**, and run [`dist/seller-centre-setup.sql`](dist/seller-centre-setup.sql). This creates seller profile and product tables with row-level security; sellers can only access their own records and cannot change review status. Configure the site URL and redirect URLs in Supabase Auth for `https://plabon34.github.io/haatly-marketplace/` and `https://plabon34.github.io/haatly-marketplace/seller.html`.
+
+After you apply the SQL and sign in, submit a seller application from Seller Centre. Review applications and product listings in Supabase Table Editor for now. To approve a seller, change that seller profile's `status` to `approved`; product review states are on `seller_products`. For the browser admin portal, an authenticated user's Supabase `app_metadata.marketplace_role` must be set to `admin` by a trusted administrator process. Do not store admin roles in editable user metadata.
+
+Orders, shipping labels, customer returns, payment processing, and payouts are not connected to production services yet. The Seller Centre labels these areas as unavailable rather than showing demo financial data.
