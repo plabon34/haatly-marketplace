@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portal.css?v=seller-centre-setup-1">
+  <link rel="stylesheet" href="assets/portal.css?v=seller-centre-setup-2">
   <script src="assets/theme.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="assets/supabase-config.js?v=google-auth-1" defer></script>
-  <script src="assets/portal.js?v=seller-centre-setup-1" defer></script>
+  <script src="assets/portal.js?v=seller-centre-setup-2" defer></script>
 </head>
 <body data-portal="seller">
   <header class="portal-top">
@@ -36,7 +36,7 @@
         </form>
         <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
         <div class="seller-social"><button type="button" data-provider="google"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Google_Favicon_2025.svg" alt=""> Google</button><button type="button" data-provider="facebook"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt=""> Facebook</button></div>
-        <p class="privacy-note">Your seller application is visible only to you and Haatly marketplace administrators.</p>
+        <p class="privacy-note">Your seller application is visible only to you and Haatly marketplace administrators. If you don't receive an email confirmation, use Google or Facebook sign-in, or configure a custom email sender in Supabase.</p>
       </div>
     </section>
 
@@ -77,6 +77,6 @@
     <p class="seller-footnote">Haatly Seller Centre · Account and store data are managed securely through Supabase.</p>
   </main>
 
-  <div id="sellerProductModal" class="modal-layer" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><button class="modal-close" id="productModalClose" type="button" aria-label="Close">×</button><h2 id="productModalTitle">Add a product</h2><p>Save as a draft or submit the listing for Haatly review.</p><form id="sellerProductForm"><label>Product name<input name="title" required maxlength="140" placeholder="e.g. Handwoven cotton tote"></label><label>Category<select name="category" required><option>Tech &amp; electronics</option><option>Style &amp; beauty</option><option>Home &amp; living</option><option>Everyday essentials</option><option>Sports &amp; outdoors</option><option>Kids &amp; play</option></select></label><label>Price in BDT<input name="price" required type="number" min="1" step="1" placeholder="৳"></label><label>Stock quantity<input name="stock_quantity" required type="number" min="0" step="1" value="1"></label><label class="wide-field">Description<textarea name="description" maxlength="2000" rows="4" placeholder="Describe the product clearly."></textarea></label><label class="wide-field">Product image URL <small class="field-hint">Optional for drafts. Use a direct image link.</small><input name="image_url" type="url" maxlength="1000" placeholder="https://example.com/product.jpg"></label><div class="modal-actions"><button class="secondary" type="button" data-save-mode="draft">Save draft</button><button class="primary" type="submit">Submit for review</button></div><p id="productFormMessage" class="form-message wide-field" role="status" aria-live="polite"></p></form></div></div>
+  <div id="sellerProductModal" class="modal-layer" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><button class="modal-close" id="productModalClose" type="button" aria-label="Close">×</button><h2 id="productModalTitle">Add a product</h2><p>Save as a draft or submit the listing for Haatly review.</p><form id="sellerProductForm"><label>Product name<input name="title" required maxlength="140" placeholder="e.g. Handwoven cotton tote"></label><label>Category<select name="category" required><option>Tech &amp; electronics</option><option>Style &amp; beauty</option><option>Home &amp; living</option><option>Everyday essentials</option><option>Sports &amp; outdoors</option><option>Kids &amp; play</option></select></label><label>Price in BDT<input name="price" required type="number" min="1" step="1" placeholder="৳"></label><label>Stock quantity<input name="stock_quantity" required type="number" min="0" step="1" value="1"></label><label class="wide-field">Description<textarea name="description" maxlength="2000" rows="4" placeholder="Describe the product clearly."></textarea></label><label class="wide-field">Product photo <small class="field-hint">JPG, PNG or WebP · up to 5 MB. Required for every listing.</small><input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label><div class="image-preview" id="productImagePreview" hidden><img alt="Product photo preview"><button type="button" id="removeProductImage">Remove photo</button></div><div class="modal-actions"><button class="secondary" type="button" data-save-mode="draft">Save draft</button><button class="primary" type="submit">Submit for review</button></div><p id="productFormMessage" class="form-message wide-field" role="status" aria-live="polite"></p></form></div></div>
 </body>
 </html>

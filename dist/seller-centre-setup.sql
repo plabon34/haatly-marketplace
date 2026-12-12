@@ -44,6 +44,33 @@ create table if not exists public.seller_products (
   updated_at timestamptz not null default now()
 );
 
+create or replace view public.haatly_public_seller_stores as
+  select id, store_name, district, category, description, created_at
+  from public.seller_profiles
+  where status = 'approved';
+grant select on public.haatly_public_seller_stores to anon, authenticated;
+
+create or replace function public.haatly_seller_is_approved(seller uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.seller_profiles
+    where id = seller and status = 'approved'
+  );
+$$;
+revoke all on function public.haatly_seller_is_approved(uuid) from public;
+grant execute on function public.haatly_seller_is_approved(uuid) to anon, authenticated;
+
+alter table public.seller_products
+  drop constraint if exists seller_products_image_required_for_review;
+alter table public.seller_products
+  add constraint seller_products_image_required_for_review
+  check (status in ('draft', 'rejected', 'paused') or image_url is not null);
+
 create index if not exists seller_products_seller_created_idx
   on public.seller_products (seller_id, created_at desc);
 create index if not exists seller_products_status_idx
@@ -71,6 +98,13 @@ begin
     return new;
   end if;
   if new.status is distinct from old.status then
+    if tg_table_name = 'seller_products' then
+      if new.status = 'pending_review'
+         and old.status in ('draft', 'rejected')
+         and public.haatly_seller_is_approved(old.seller_id) then
+        return new;
+      end if;
+    end if;
     raise exception 'Only a Haatly marketplace admin can change review status.';
   end if;
   return new;
@@ -109,6 +143,12 @@ create policy "Marketplace admin can manage seller profiles" on public.seller_pr
 drop policy if exists "Seller can read own products" on public.seller_products;
 create policy "Seller can read own products" on public.seller_products
   for select to authenticated using (seller_id = auth.uid() or public.haatly_is_marketplace_admin());
+drop policy if exists "Public can read approved seller products" on public.seller_products;
+create policy "Public can read approved seller products" on public.seller_products
+  for select to anon, authenticated using (
+    status = 'approved'
+    and public.haatly_seller_is_approved(seller_id)
+  );
 drop policy if exists "Seller can create own draft listings" on public.seller_products;
 create policy "Seller can create own draft listings" on public.seller_products
   for insert to authenticated with check (
@@ -128,4 +168,39 @@ create policy "Marketplace admin can manage seller products" on public.seller_pr
 grant usage on schema public to authenticated;
 grant select, insert, update on public.seller_profiles to authenticated;
 grant select, insert, update on public.seller_products to authenticated;
+grant select on public.seller_products to anon;
+
+-- Public product photos are stored in a public bucket. Each seller can only
+-- upload, replace, or delete files inside their own UUID folder.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('haatly-seller-product-images', 'haatly-seller-product-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Public can view seller product photos" on storage.objects;
+create policy "Public can view seller product photos" on storage.objects
+  for select to anon, authenticated using (bucket_id = 'haatly-seller-product-images');
+drop policy if exists "Seller can upload own product photos" on storage.objects;
+create policy "Seller can upload own product photos" on storage.objects
+  for insert to authenticated with check (
+    bucket_id = 'haatly-seller-product-images'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+drop policy if exists "Seller can update own product photos" on storage.objects;
+create policy "Seller can update own product photos" on storage.objects
+  for update to authenticated using (
+    bucket_id = 'haatly-seller-product-images'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  ) with check (
+    bucket_id = 'haatly-seller-product-images'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+drop policy if exists "Seller can delete own product photos" on storage.objects;
+create policy "Seller can delete own product photos" on storage.objects
+  for delete to authenticated using (
+    bucket_id = 'haatly-seller-product-images'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
 

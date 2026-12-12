@@ -104,7 +104,7 @@
   }
 
   function paintProducts() {
-    const markup = products.length ? products.map(product => '<article class="seller-product"><div class="seller-product-image">' + (product.image_url ? '<img src="' + escape(product.image_url) + '" alt="">' : '<span>▣</span>') + '</div><div class="seller-product-copy"><b>' + escape(product.title) + '</b><small>' + escape(product.category) + ' · ' + money(product.price) + ' · ' + Number(product.stock_quantity) + ' in stock</small><time>' + dateText(product.created_at) + '</time></div><span class="product-status status-' + escape(product.status) + '">' + escape(product.status.replaceAll('_', ' ')) + '</span></article>').join('') : '<p class="empty-state">No products yet. Add your first product to start a draft listing.</p>';
+    const markup = products.length ? products.map(product => '<article class="seller-product"><div class="seller-product-image">' + (product.image_url ? '<img src="' + escape(product.image_url) + '" alt="">' : '<span>▣</span>') + '</div><div class="seller-product-copy"><b>' + escape(product.title) + '</b><small>' + escape(product.category) + ' · ' + money(product.price) + ' · ' + Number(product.stock_quantity) + ' in stock</small><time>' + dateText(product.created_at) + '</time></div><div class="seller-product-actions"><span class="product-status status-' + escape(product.status) + '">' + escape(product.status.replaceAll('_', ' ')) + '</span>' + (profile?.status === 'approved' && ['draft', 'rejected'].includes(product.status) ? '<button class="submit-listing" type="button" data-submit-product="' + escape(product.id) + '">Submit for review</button>' : '') + '</div></article>').join('') : '<p class="empty-state">No products yet. Add your first product to start a draft listing.</p>';
     $('#sellerProductList').innerHTML = markup;
     $('#recentProducts').innerHTML = products.slice(0, 4).map(product => '<article class="seller-product"><div class="seller-product-image">' + (product.image_url ? '<img src="' + escape(product.image_url) + '" alt="">' : '<span>▣</span>') + '</div><div class="seller-product-copy"><b>' + escape(product.title) + '</b><small>' + money(product.price) + ' · ' + Number(product.stock_quantity) + ' in stock</small></div><span class="product-status status-' + escape(product.status) + '">' + escape(product.status.replaceAll('_', ' ')) + '</span></article>').join('') || '<p class="empty-state">Your product listings will appear here.</p>';
     $('#productCount').textContent = String(products.length);
@@ -133,6 +133,15 @@
     $('#sellerProductModal [name="title"]').focus();
   }
 
+  function previewSelectedImage() {
+    const file = $('#sellerProductForm [name="image"]').files[0];
+    const preview = $('#productImagePreview');
+    if (!file) { show(preview, false); return; }
+    const image = preview.querySelector('img');
+    image.src = URL.createObjectURL(file);
+    show(preview, true);
+  }
+
   function closeProductModal() {
     $('#sellerProductModal').classList.remove('open');
     $('#sellerProductModal').setAttribute('aria-hidden', 'true');
@@ -150,7 +159,7 @@
       if (activeAuthMode === 'signup') {
         const { data, error } = await client.auth.signUp({ email, password, options: { data: { full_name: String(form.get('name')).trim() }, emailRedirectTo: new URL('seller.html', location.href).href } });
         if (error) throw error;
-        if (!data.session) message(authMessage, 'Check your email to confirm your account, then return here to sign in.');
+        if (!data.session) message(authMessage, 'Account created. Confirm the email before password sign-in. If no email arrives, use Google/Facebook or configure custom SMTP in Supabase.');
         else await refreshSession();
       } else {
         const { error } = await client.auth.signInWithPassword({ email, password });
@@ -201,10 +210,36 @@
   $('#pendingProducts').addEventListener('click', openProductModal);
   $('#productModalClose').addEventListener('click', closeProductModal);
   $('#sellerProductModal').addEventListener('click', event => { if (event.target.id === 'sellerProductModal') closeProductModal(); });
+  $('#sellerProductForm [name="image"]').addEventListener('change', previewSelectedImage);
+  $('#removeProductImage').addEventListener('click', () => { $('#sellerProductForm [name="image"]').value = ''; show($('#productImagePreview'), false); });
   document.querySelectorAll('[data-save-mode="draft"]').forEach(button => button.addEventListener('click', () => { saveMode = 'draft'; $('#sellerProductForm').requestSubmit(); }));
   $('#sellerProductForm').addEventListener('submit', async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const file = form.get('image');
+    if (!(file instanceof File)) {
+      message($('#productFormMessage'), 'Add a product photo before saving this listing.', true);
+      return;
+    }
+    if (file instanceof File && file.size > 5 * 1024 * 1024) {
+      message($('#productFormMessage'), 'The photo must be 5 MB or smaller.', true);
+      return;
+    }
+    if (file instanceof File && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      message($('#productFormMessage'), 'Choose a JPG, PNG, or WebP photo.', true);
+      return;
+    }
+    const submit = event.currentTarget.querySelector('[type="submit"]');
+    submit.disabled = true; message($('#productFormMessage'), 'Uploading photo and saving listing…');
+    try {
+      let imageUrl = null;
+      if (file instanceof File) {
+        const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+        const path = user.id + '/' + crypto.randomUUID() + '.' + extension;
+        const { error: uploadError } = await client.storage.from('haatly-seller-product-images').upload(path, file, { cacheControl: '3600', contentType: file.type, upsert: false });
+        if (uploadError) throw uploadError;
+        imageUrl = client.storage.from('haatly-seller-product-images').getPublicUrl(path).data.publicUrl;
+      }
     const payload = {
       seller_id: user.id,
       title: String(form.get('title')).trim(),
@@ -212,12 +247,9 @@
       price: Number(form.get('price')),
       stock_quantity: Number(form.get('stock_quantity')),
       description: String(form.get('description') || '').trim(),
-      image_url: String(form.get('image_url') || '').trim() || null,
+      image_url: imageUrl,
       status: saveMode === 'draft' || profile.status !== 'approved' ? 'draft' : 'pending_review'
     };
-    const submit = event.currentTarget.querySelector('[type="submit"]');
-    submit.disabled = true; message($('#productFormMessage'), saveMode === 'draft' ? 'Saving draft…' : 'Sending product for review…');
-    try {
       const { error } = await client.from('seller_products').insert(payload);
       if (error) throw error;
       closeProductModal();
@@ -227,6 +259,17 @@
       if (profile.status === 'approved') selectView('products');
     } catch (error) { message($('#productFormMessage'), error.message || 'Could not save this listing.', true); }
     finally { submit.disabled = false; }
+  });
+
+  $('#sellerProductList').addEventListener('click', async event => {
+    const button = event.target.closest('[data-submit-product]');
+    if (!button) return;
+    button.disabled = true; button.textContent = 'Sending…';
+    try {
+      const { error } = await client.from('seller_products').update({ status: 'pending_review' }).eq('id', button.dataset.submitProduct).eq('seller_id', user.id);
+      if (error) throw error;
+      await fetchSellerData();
+    } catch (error) { button.disabled = false; button.textContent = 'Submit for review'; message($('#sellerSetupMessage'), error.message || 'Could not send this listing for review.', true); show($('#sellerSetupMessage'), true); }
   });
 
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => selectView(button.dataset.view)));

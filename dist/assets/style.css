@@ -320,3 +320,6 @@ html[data-theme="dark"] .navin .category-dropdown a{color:#d4dfe2}
 html[data-theme="dark"] .navin .category-dropdown .category-group-title{color:#f1d98e}
 html[data-theme="dark"] .navin .category-dropdown .category-group-title:hover{background:#30233a;color:#fff}
 html[data-theme="dark"] .navin .category-dropdown .category-group-items a:hover{background:#30233a;color:#fb7081}
+
+.new-listing-rating{color:#69787d;font-size:12px;letter-spacing:0}.product-description .new-listing-rating{margin:8px 0}
+html[data-theme=dark] .new-listing-rating{color:#aebabe}
