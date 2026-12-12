@@ -110,7 +110,7 @@
 
   $('#adminGoogle').addEventListener('click', async () => {
     $('#adminGoogle').disabled = true;
-    const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: new URL('admin.html', location.href).href } });
+    const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
     if (error) { $('#adminAuthMessage').textContent = error.message; $('#adminGoogle').disabled = false; }
   });
   $('#adminRetry').addEventListener('click', refreshAuth);
