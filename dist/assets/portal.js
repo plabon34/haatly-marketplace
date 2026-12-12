@@ -25,13 +25,15 @@
   const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 
   function showSetupError(error) {
-    show(gate, true);
+    show(gate, !user);
     show(application, false);
     show(pending, false);
     show(workspace, false);
     show(signout, Boolean(user));
+    show($('#portalProfile'), Boolean(user));
+    if (user) $('#portalProfile').textContent = user.email || 'Seller account';
     show(setupMessage, true);
-    setupMessage.innerHTML = '<b>Seller database setup is required.</b> Apply <a href="seller-centre-setup.sql" target="_blank" rel="noreferrer">the Seller Centre SQL setup</a> in the Supabase SQL Editor, then reload this page.';
+    setupMessage.innerHTML = (user ? '<b>Google sign-in succeeded, but seller data is not set up yet.</b> ' : '<b>Seller database setup is required.</b> ') + 'Apply <a href="seller-centre-setup.sql" target="_blank" rel="noreferrer">the Seller Centre SQL setup</a> in the Supabase SQL Editor, then reload this page.';
     if (error) console.error('Seller Centre setup:', error.message || error);
   }
 
